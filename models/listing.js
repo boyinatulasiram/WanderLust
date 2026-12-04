@@ -55,6 +55,11 @@ const listingSchema = new Schema({
         enum: [ "Trending", "Rooms", "Iconic Cities", "Mountains", "Castles", "Swimming Pool", "Campground", "Oceans", "Adventures", "Racing" ]
     },
 });
+
+// Speeds up filtering listings by location and retrieving a user's listings.
+listingSchema.index({ location: 1 });
+listingSchema.index({ owner: 1 });
+
 listingSchema.post("findOneAndDelete", async (listing) => {
     if (listing) {
         await review.deleteMany({ _id: { $in: listing.reviews } });

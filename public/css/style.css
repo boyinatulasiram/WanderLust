@@ -235,3 +235,161 @@ body {
     font-size:18px;
     padding:8px 12px;
 }
+
+/* Listing Show Page */
+.show-page-container {
+    max-width: 1100px;
+}
+
+.listing-title {
+    font-size: 1.85rem;
+    color: #222222;
+}
+
+.listing-meta {
+    font-size: 0.95rem;
+}
+
+.show-img-wrapper {
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.show-img {
+    height: 420px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 1rem !important;
+}
+
+.show-card-body {
+    padding: 0.5rem 0 0 0 !important;
+}
+
+.listing-price-badge {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    padding: 0.5rem 1rem;
+    border-radius: 0.75rem;
+}
+
+.price-amount {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #222222;
+}
+
+.price-unit {
+    font-size: 0.95rem;
+}
+
+.listing-description {
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: #444444;
+}
+
+/* Review Form Box */
+.review-form-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 1rem;
+    padding: 1.75rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.review-textarea {
+    border-radius: 0.75rem;
+    border: 1px solid #d1d5db;
+    padding: 0.75rem 1rem;
+    resize: vertical;
+}
+
+.review-textarea:focus {
+    border-color: #fe424d;
+    box-shadow: 0 0 0 0.2rem rgba(254, 66, 77, 0.15);
+}
+
+.review-submit-btn {
+    background-color: #fe424d;
+    color: #ffffff;
+    border: none;
+    border-radius: 0.65rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.review-submit-btn:hover {
+    background-color: #e03540;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Review Cards */
+.review-card {
+    border: 1px solid #e5e7eb !important;
+    border-radius: 1rem !important;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.review-card-body {
+    padding: 1.25rem !important;
+}
+
+.review-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #fe424d;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.review-comment {
+    color: #374151;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    word-break: break-word;
+}
+
+.review-delete-btn {
+    border-radius: 0.5rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.no-reviews-box {
+    background-color: #f9fafb;
+    border: 1px dashed #d1d5db;
+    border-radius: 1rem;
+}
+
+.show-map {
+    max-width: 100%;
+    height: 380px;
+}
+
+@media (max-width: 768px) {
+    .show-img {
+        height: 260px;
+    }
+
+    .review-form-card {
+        padding: 1.25rem;
+    }
+}
