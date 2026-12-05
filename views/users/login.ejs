@@ -1,32 +1,43 @@
 <% layout("/layouts/boilerplate") %>
-<div class="row mt-3">
-  <h1 class="col-6 offset-3">Login to Wanderlust</h1>
-  <div class="col-6 offset-3">
-    <form action="/login" method="POST" class="needs-validation" novalidate>
-      <div class="mb-3">
-        <label for="username" class="form-label">Username</label>
-        <input
-          type="text"
-          id="username"
-          name="username"
-          class="form-control"
-          required
-        />
-        <!-- <div class="invalid-feedback">Title should not be Empty</div> -->
-      </div>
-        <!-- <div class="invalid-feedback">Title should not be Empty</div> -->
-      <div class="mb-3">
-        <label for="password" class="form-label">Password</label>
-        <input
-          type="password"
-          id="password"
-          name="password"
-          class="form-control"
-          required
-        />
-        <!-- <div class="invalid-feedback">Title should not be Empty</div> -->
-      </div>
-      <button type="submit" class="btn btn-success">Login</button>
-    </form>
+<div class="row my-5">
+  <div class="col-12 col-sm-10 col-md-7 col-lg-5 mx-auto">
+    <div class="auth-card">
+      <h2 class="fw-bold mb-1">Welcome back</h2>
+      <p class="text-muted small mb-4">Log in to your WanderLust account</p>
+
+      <form action="/login" method="POST" class="needs-validation" novalidate>
+        <div class="mb-3">
+          <label for="username" class="form-label fw-semibold">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            class="form-control"
+            placeholder="Enter your username"
+            required
+          />
+          <div class="invalid-feedback">Please enter your username.</div>
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label fw-semibold">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control"
+            placeholder="Enter your password"
+            required
+          />
+          <div class="invalid-feedback">Please enter your password.</div>
+        </div>
+
+        <button type="submit" class="btn auth-btn w-100">Log in</button>
+      </form>
+
+      <p class="text-center text-muted small mt-4 mb-0">
+        Don't have an account? <a href="/signup" class="text-danger fw-semibold text-decoration-none">Sign up</a>
+      </p>
+    </div>
   </div>
 </div>

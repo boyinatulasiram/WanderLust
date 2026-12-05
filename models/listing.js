@@ -42,12 +42,10 @@ const listingSchema = new Schema({
     geometry: {
         type: {
             type: String,
-            enum: ["Point"],
-            required: true
+            enum: ["Point"]
         },
         coordinates: {
-            type: [Number], // [lng, lat]
-            required: true
+            type: [Number] // [lng, lat]
         }
     },
     category: {
