@@ -184,22 +184,48 @@
   </div>
 </div>
 
-<!-- <link
+<link
   href="https://cdn.maptiler.com/maptiler-sdk-js/v1.2.0/maptiler-sdk.css"
   rel="stylesheet"
-/> -->
+/>
 <script src="https://cdn.maptiler.com/maptiler-sdk-js/v1.2.0/maptiler-sdk.umd.js"></script>
 
 <script>
   maptilersdk.config.apiKey = "<%= process.env.MAP_TOKEN %>";
 
-  const centerCoords = <%- JSON.stringify(listing.geometry.coordinates) %>;
+  const centerCoords = <%- JSON.stringify(listing.geometry?.coordinates || []) %>;
+  const locationQuery = <%- JSON.stringify(`${listing.location || ""}, ${listing.country || ""}`.trim()) %>;
 
-const map = new maptilersdk.Map({
-  container: "map",
-  style: maptilersdk.MapStyle.STREETS,
-  center: centerCoords,
-  zoom: 10
-});
+  function initMap(coords) {
+    new maptilersdk.Map({
+      container: "map",
+      style: maptilersdk.MapStyle.STREETS,
+      center: coords,
+      zoom: 10
+    });
+  }
 
+  if (Array.isArray(centerCoords) && centerCoords.length === 2) {
+    initMap(centerCoords);
+  } else if (locationQuery && locationQuery !== ",") {
+    fetch(
+      `https://api.maptiler.com/geocoding/${encodeURIComponent(locationQuery)}.json?key=${maptilersdk.config.apiKey}&limit=1`
+    )
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.features && data.features.length > 0) {
+          initMap(data.features[0].center);
+        } else {
+          document.getElementById("map").innerHTML =
+            '<div class="d-flex align-items-center justify-content-center h-100 text-muted bg-light rounded-3">Location map not available for this listing.</div>';
+        }
+      })
+      .catch(() => {
+        document.getElementById("map").innerHTML =
+          '<div class="d-flex align-items-center justify-content-center h-100 text-muted bg-light rounded-3">Location map not available for this listing.</div>';
+      });
+  } else {
+    document.getElementById("map").innerHTML =
+      '<div class="d-flex align-items-center justify-content-center h-100 text-muted bg-light rounded-3">Location map not available for this listing.</div>';
+  }
 </script>
